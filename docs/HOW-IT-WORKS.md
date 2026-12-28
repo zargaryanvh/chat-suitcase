@@ -104,7 +104,7 @@ npm run pictures     # redraws docs\*.png from made-up chats
 npm run notices      # rewrites THIRD-PARTY-NOTICES.txt after changing packages
 ```
 
-Without the installer (Node.js 20 or newer): get this folder and double-click `Start.cmd`. Keep the
+Without the installer (Node.js 22 or newer): get this folder and double-click `Start.cmd`. Keep the
 black window open while you use it, and do not run it together with the desktop app.
 
 | Where | What |

@@ -1,7 +1,7 @@
 {
   "name": "chat-suitcase",
   "productName": "Chat Suitcase",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "private": true,
   "description": "Take your Claude desktop Code-tab chats with you when you switch between your own accounts on one Windows laptop. Unofficial.",
   "author": "zargaryanvh",
@@ -24,7 +24,7 @@
     "notices": "node scripts/make-notices.mjs"
   },
   "dependencies": {
-    "tar": "^7.4.3"
+    "tar": "^8.2.3"
   },
   "devDependencies": {
     "@emotion/react": "^11.13.3",
@@ -88,5 +88,8 @@
   "repository": {
     "type": "git",
     "url": "https://github.com/zargaryanvh/chat-suitcase.git"
+  },
+  "engines": {
+    "node": ">=22"
   }
 }

@@ -1,6 +1,6 @@
 @echo off
 rem Starts Chat Suitcase and opens it in your browser.
-rem First time on a laptop it installs and builds itself (needs Node.js 20 or newer).
+rem First time on a laptop it installs and builds itself (needs Node.js 22 or newer).
 cd /d "%~dp0"
 rem Started from inside Claude (its terminal or a Run button)? Then it would stop when Claude quits,
 rem in the middle of the guide. Reopen it through Windows Explorer, outside Claude, instead.
