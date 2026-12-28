@@ -1,0 +1,11 @@
+{
+  "name": "Example laptop",
+  "claudeDataDir": "C:\\Users\\YOU\\AppData\\Local\\Claude-Data\\claude_xxxxxxxxxxxxx",
+  "claudeHomeDir": "C:\\Users\\YOU\\.claude",
+  "backupDir": "D:\\Claude-Backups",
+  "backupTime": "03:00",
+  "keepDaily": 3,
+  "accounts": {
+    "00000000-0000-0000-0000-000000000000": { "email": "you@example.com" }
+  }
+}

@@ -1,0 +1,10 @@
+node_modules/
+dist/
+*.log
+.test-sandbox/
+# Profiles hold emails and account ids: only the example is shared
+profiles/*
+!profiles/example.json
+CLAUDE.local.md
+.claude/
+release/

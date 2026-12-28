@@ -1,0 +1,92 @@
+{
+  "name": "chat-suitcase",
+  "productName": "Chat Suitcase",
+  "version": "0.4.0",
+  "private": true,
+  "description": "Take your Claude desktop Code-tab chats with you when you switch between your own accounts on one Windows laptop. Unofficial.",
+  "author": "zargaryanvh",
+  "type": "module",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "build": "npm run build:server && npm run build:client",
+    "build:server": "tsc -p tsconfig.server.json",
+    "build:client": "vite build",
+    "dev:client": "vite",
+    "dev:server": "tsc -p tsconfig.server.json && node dist/server/index.js",
+    "start": "node dist/server/index.js",
+    "backup": "node dist/server/backupCli.js",
+    "selftest": "tsc -p tsconfig.server.json && node dist/server/selftest.js",
+    "typecheck": "tsc -p tsconfig.server.json --noEmit && tsc -p tsconfig.json --noEmit",
+    "app": "npm run build && electron .",
+    "dist": "npm run build && electron-builder --win nsis --x64 --publish never",
+    "icon": "node scripts/make-icon.mjs",
+    "pictures": "npm run build && electron scripts/make-pictures.cjs",
+    "notices": "node scripts/make-notices.mjs"
+  },
+  "dependencies": {
+    "tar": "^7.4.3"
+  },
+  "devDependencies": {
+    "@emotion/react": "^11.13.3",
+    "@emotion/styled": "^11.13.0",
+    "@fontsource/plus-jakarta-sans": "^5.1.0",
+    "@mui/icons-material": "^5.16.7",
+    "@mui/material": "^5.16.7",
+    "@types/node": "^22.7.4",
+    "@types/react": "^18.3.11",
+    "@types/react-dom": "^18.3.0",
+    "@vitejs/plugin-react": "^4.3.2",
+    "electron": "^45.5.0",
+    "electron-builder": "^26.18.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "typescript": "^5.6.2",
+    "vite": "^5.4.8"
+  },
+  "build": {
+    "appId": "com.zargaryanvh.chatsuitcase",
+    "productName": "Chat Suitcase",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "asar": false,
+    "files": [
+      "dist/**/*",
+      "!dist/server/selftest.js",
+      "electron/**/*",
+      "scripts/backup-hidden.vbs",
+      "build/icon.ico",
+      "build/icon.png",
+      "package.json",
+      "LICENSE",
+      "THIRD-PARTY-NOTICES.txt"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Chat Suitcase",
+      "runAfterFinish": true,
+      "deleteAppDataOnUninstall": false,
+      "artifactName": "Chat-Suitcase-Setup-${version}.exe"
+    }
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/zargaryanvh/chat-suitcase.git"
+  }
+}
